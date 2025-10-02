@@ -1,0 +1,81 @@
+﻿@model IEnumerable<Day06Lab.Models.Account>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2>Accout</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Họ và tên</th>
+            <th>Địa chỉ Email</th>
+            <th>Số điện thoại</th>
+            <th>Địa chỉ thường trú</th>
+            <th>Ảnh đại diện</th>
+            <th>Ngày sinh</th>
+            <th>Giới tính</th>
+            <th>Mật khẩu</th>
+            <th>Link Facebook cá nhân</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                    <td>@Html.DisplayFor(modelItem => item.FullName)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Phone)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Address)</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.Avatar))
+                        {
+                            <img src="@item.Avatar" alt="Avatar" width="50" height="50" class="img-thumbnail" />
+                        }
+                        else
+                        {
+                            <span>No Avatar</span>
+                        }
+                    </td>
+                    <td>@item.Birthday.ToString("dd/MM/yyyy")</td>
+                    <td>@Html.DisplayFor(modelItem => item.Gender)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Password)</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.Facebook))
+                        {
+                            <a href="@item.Facebook" target="_blank" class="btn btn-link">Facebook</a>
+                        }
+                        else
+                        {
+                            <span>No Facebook</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="11" class="text-center">No accounts found</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<footer class="mt-4">
+    <p>&copy; 2023 - NetCoreMVCLAB - <strong>Enter</strong></p>
+</footer>
